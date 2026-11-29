@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 — 2026-11-29
+
+The package asks for devices-nv ^0.4.1, which holds the SPI bus set-up that the package wrote for itself.
+
+### Changed
+
+- `spi_setup` is `dev_bus.wiring_spi_setup` with the part's rate and mode.  The answer is the same.  The shared function also makes the interrupt pin of a wiring an input when the wiring names one; the part has no interrupt line, so a wiring of it names none.  No signature changed.
+- Image size of `examples/baro_read.nv`, flash total, before and after: 17,640 bytes on nrf52840-dk, 18,708 on nrf54lm20-dk, 19,140 on frdm-mcxn947 and 7,944 on nrf52-qemu, equal in each.
+
 ## 0.1.1 — 2026-11-23
 
 The package asks for embedded-hal-nv ^0.4.0 (was ^0.3.2) and devices-nv ^0.4.0 (was ^0.3.2), the minor of both trait packages that the other drivers and the board packages ask for, so one version of each serves a program that takes this package beside any of them.  Under the older ranges, a program that named this package and a driver on 0.4 stopped with "no version of 'embedded-hal-nv' satisfies every requirement".

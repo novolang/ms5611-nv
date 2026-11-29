@@ -214,14 +214,11 @@ pub fn i2c_setup<B: I2cBus>(bus: B, w: DeviceWiring) -> Bool [hw]
     w.addr != None
 
 // Makes an SPI bus ready: chip select driven high first, so the pin
-// never drives low before the bus is ready, then an output; the bus at
-// 4 MHz in mode 3.  Answers whether the wiring has a chip select.
+// never drives low before the bus is ready, then an output; the interrupt
+// pin of the wiring, if it has one, an input; the bus at 4 MHz in mode 3.
+// Answers whether the wiring has a chip select.
 pub fn spi_setup<B: SpiBus, G: GpioOut>(bus: B, gpio: G, w: DeviceWiring) -> Bool [hw]
-    let Some(cs) = w.cs else return false
-    gpio.set(cs, 1)
-    gpio.mode(cs, 1)
-    bus.init(SPI_HZ, SPI_MODE)
-    true
+    dev_bus.wiring_spi_setup(bus, gpio, w, SPI_HZ, SPI_MODE)
 
 // ── The commands ─────────────────────────────────────────────────────
 

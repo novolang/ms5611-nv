@@ -26,12 +26,12 @@ cp "$PKG/examples/baro_read.nv" "$WORK/src/main.nv"
 cat > "$WORK/novo.toml" <<EOF
 [package]
 name    = "ms5611-nv-device"
-version = "0.1.0"
+version = "0.1.2"
 main    = "src/main.nv"
 
 [dependencies]
 ms5611-nv     = { path = "$PKG" }
-devices-nv      = "^0.4.0"
+devices-nv      = "^0.4.1"
 embedded-hal-nv = "^0.4.0"
 EOF
 
