@@ -1,6 +1,6 @@
 [package]
 name        = "ms5611-nv"
-version     = "0.1.2"
+version     = "0.1.3"
 description = "A driver for TE Connectivity's MS5611-01BA03 barometric pressure sensor on an I2C or an SPI bus: the reset, the PROM and its CRC-4 check, the pressure and temperature conversions at the five oversampling ratios with their conversion times, and the data sheet's first and second order compensation in integers, as devices-nv's Barometer and Thermometer."
 license     = "Apache-2.0"
 stability   = "experimental"
@@ -9,7 +9,7 @@ layer       = "host"
 tags        = ["ms5611", "ms5607", "barometer", "pressure", "thermometer", "altimeter", "i2c", "spi", "sensor", "nrf52840-dk", "nrf54lm20-dk"]
 repository  = "https://github.com/novolang/ms5611-nv"
 maintainers = ["novo-lang"]
-novo        = ">= 0.24.0"
+novo        = ">= 0.26.7"
 
 # Every module of the package checks at the embedded tier, so a program
 # of any tier, embedded, rt or system, may call it.

@@ -26,7 +26,7 @@ cp "$PKG/examples/baro_read.nv" "$WORK/src/main.nv"
 cat > "$WORK/novo.toml" <<EOF
 [package]
 name    = "ms5611-nv-device"
-version = "0.1.2"
+version = "0.1.3"
 main    = "src/main.nv"
 
 [dependencies]

@@ -277,7 +277,7 @@ pub fn adc_read<P: Ms5611Port>(p: P) -> ?Int [hw]
     var b: DevBytes = Vec.new()
     if not p.read(CMD_ADC, 3, var b)
         return None
-    let v = (b[0] as Int << 16) | (b[1] as Int << 8) | b[2] as Int
+    let v = bytes.read_u24_be(b, 0)
     if v == 0
         return None
     Some(v)
@@ -289,7 +289,7 @@ pub fn prom_word<P: Ms5611Port>(p: P, n: Int) -> ?Int [hw]
     var b: DevBytes = Vec.new()
     if not p.read(CMD_PROM + 2 * n, 2, var b)
         return None
-    Some((b[0] as Int << 8) | b[1] as Int)
+    Some(bytes.read_u16_be(b, 0))
 
 // A PROM of eight zero words, the state before `load_prom`.
 pub fn prom_empty() -> Ms5611Prom

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 — 2026-12-02
+
+### Changed
+
+- `adc_read` and `prom_word` take the 24-bit result and the 16-bit PROM word with `bytes.read_u24_be` and `bytes.read_u16_be` in place of shifts and ors.  No signature and no answer changed.  The package needs novo 0.26.7 or later, whose reader over a `Vec[u8; N]` links no larger than the shifts on a device.
+- Image size of `examples/baro_read.nv`, flash total, before and after: 17,360 and 17,192 bytes on nrf52840-dk, 18,356 and 18,188 bytes on nrf54lm20-dk, 18,828 and 18,660 bytes on frdm-mcxn947; unchanged at 7,664 bytes on nrf52-qemu.
+
 ## 0.1.2 — 2026-11-29
 
 The package asks for devices-nv ^0.4.1, which holds the SPI bus set-up that the package wrote for itself.
